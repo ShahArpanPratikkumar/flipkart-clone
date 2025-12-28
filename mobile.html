@@ -1,0 +1,1122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mobile Phones Store - Best Deals & Offers</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Roboto, Arial, sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            min-height: 100vh;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #2874f0 0%, #1557b0 100%);
+            padding: 0;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .header-top {
+            background-color: rgba(0,0,0,0.1);
+            padding: 8px 0;
+            font-size: 12px;
+            color: white;
+            text-align: center;
+        }
+
+        .header-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            padding: 15px 20px;
+            gap: 180px;
+        }
+
+        .logo {
+            color: white;
+            font-size: 24px;
+            font-weight: 700;
+            font-style: italic;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+            display: flex;
+            flex-direction: column;
+            line-height: 1.2;
+        }
+
+        .logo-subtitle {
+            font-size: 10px;
+            font-style: italic;
+            font-weight: 400;
+            opacity: 0.9;
+        }
+
+        .search-bar {
+            flex: 1;
+            max-width: 600px;
+            position: relative;
+        }
+
+        .search-bar input {
+            width: 100%;
+            padding: 12px 45px 12px 16px;
+            border: none;
+            border-radius: 4px;
+            font-size: 14px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .search-bar::after {
+            content: '🔍';
+            position: absolute;
+            right: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 18px;
+        }
+
+        .header-links {
+            display: flex;
+            gap: 32px;
+            color: white;
+            font-size: 16px;
+        }
+
+        .header-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: transform 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .header-links a:hover {
+            transform: translateY(-2px);
+        }
+
+        .promo-banner {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 60px 40px;
+            margin: 20px auto;
+            max-width: 1400px;
+            border-radius: 12px;
+            color: white;
+            text-align: center;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.2);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .promo-banner::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -10%;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+
+        .promo-banner h1 {
+            font-size: 48px;
+            margin-bottom: 16px;
+            text-shadow: 2px 2px 8px rgba(0,0,0,0.2);
+            position: relative;
+        }
+
+        .promo-banner p {
+            font-size: 20px;
+            opacity: 0.95;
+            margin-bottom: 24px;
+            position: relative;
+        }
+
+        .promo-badge {
+            display: inline-block;
+            background-color: rgba(255,255,255,0.2);
+            padding: 8px 20px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: 600;
+            backdrop-filter: blur(10px);
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px 40px;
+            display: flex;
+            gap: 20px;
+        }
+
+        .sidebar {
+            width: 280px;
+            background: white;
+            padding: 20px;
+            height: fit-content;
+            border-radius: 12px;
+            box-shadow: 0 4px 16px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 120px;
+        }
+
+        .filter-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 16px;
+            border-bottom: 2px solid #2874f0;
+        }
+
+        .filter-header h3 {
+            font-size: 18px;
+            font-weight: 600;
+            color: #2874f0;
+        }
+
+        .clear-all {
+            color: #2874f0;
+            font-size: 13px;
+            cursor: pointer;
+            text-decoration: underline;
+        }
+
+        .filter-section {
+            margin-bottom: 24px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #f0f0f0;
+        }
+
+        .filter-section:last-child {
+            border-bottom: none;
+        }
+
+        .filter-title {
+            font-size: 14px;
+            font-weight: 600;
+            text-transform: uppercase;
+            color: #212121;
+            margin-bottom: 14px;
+            letter-spacing: 0.5px;
+        }
+
+        .filter-option {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 12px;
+            font-size: 14px;
+            color: #212121;
+            cursor: pointer;
+            transition: color 0.2s;
+        }
+
+        .filter-option:hover {
+            color: #2874f0;
+        }
+
+        .filter-option input[type="checkbox"] {
+            width: 18px;
+            height: 18px;
+            cursor: pointer;
+            accent-color: #2874f0;
+        }
+
+        .filter-option label {
+            cursor: pointer;
+        }
+
+        .main-content {
+            flex: 1;
+        }
+
+        .products-header {
+            background: white;
+            padding: 20px 28px;
+            margin-bottom: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-radius: 12px;
+            box-shadow: 0 4px 16px rgba(0,0,0,0.1);
+        }
+
+        .products-header h2 {
+            font-size: 22px;
+            font-weight: 600;
+            color: #212121;
+        }
+
+        .products-count {
+            font-size: 14px;
+            color: #878787;
+            margin-top: 4px;
+        }
+
+        .sort-by {
+            font-size: 14px;
+            color: #212121;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .sort-by select {
+            padding: 8px 16px;
+            border: 1px solid #d4d5d9;
+            border-radius: 4px;
+            font-size: 14px;
+            cursor: pointer;
+            background-color: white;
+        }
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+            gap: 20px;
+        }
+
+        .product-card {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .product-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+            transform: scaleX(0);
+            transition: transform 0.3s ease;
+        }
+
+        .product-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 32px rgba(0,0,0,0.15);
+        }
+
+        .product-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .product-badge {
+            position: absolute;
+            top: 16px;
+            right: 16px;
+            background: linear-gradient(135deg, #ff6b6b 0%, #ee5a6f 100%);
+            color: white;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 600;
+            z-index: 1;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+        }
+
+        .product-image-wrapper {
+            position: relative;
+            width: 100%;
+            height: 220px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 16px;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 10%);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        .product-image {
+            width: 90%;
+            height: 90%;
+            object-fit: contain;
+            transition: transform 0.3s ease;
+        }
+
+        .product-card:hover .product-image {
+            transform: scale(1.08);
+        }
+
+        .product-name {
+            font-size: 15px;
+            font-weight: 500;
+            color: #212121;
+            margin-bottom: 10px;
+            height: 44px;
+            overflow: hidden;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            line-height: 1.4;
+        }
+
+        .product-rating {
+            display: inline-flex;
+            align-items: center;
+            background: linear-gradient(135deg, #388e3c 0%, #2e7d32 100%);
+            color: white;
+            padding: 4px 10px;
+            border-radius: 4px;
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 12px;
+            gap: 4px;
+        }
+
+        .rating-count {
+            font-size: 11px;
+            color: #878787;
+            margin-left: 6px;
+        }
+
+        .product-price-section {
+            margin: 12px 0;
+        }
+
+        .product-price {
+            font-size: 24px;
+            font-weight: 700;
+            color: #212121;
+        }
+
+        .price-details {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-top: 6px;
+        }
+
+        .product-original-price {
+            font-size: 15px;
+            color: #878787;
+            text-decoration: line-through;
+        }
+
+        .product-discount {
+            font-size: 14px;
+            color: #388e3c;
+            font-weight: 600;
+        }
+
+        .product-features {
+            font-size: 13px;
+            color: #878787;
+            margin-top: 12px;
+            line-height: 1.6;
+            border-top: 1px solid #f0f0f0;
+            padding-top: 12px;
+        }
+
+        .feature-item {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            margin-bottom: 6px;
+        }
+
+        .feature-item::before {
+            content: '✓';
+            color: #388e3c;
+            font-weight: bold;
+        }
+
+        .delivery-info {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            margin-top: 12px;
+            font-size: 12px;
+            color: #388e3c;
+            font-weight: 500;
+        }
+
+        .add-to-cart {
+            width: 100%;
+            background: linear-gradient(135deg, #ff9800 0%, #f57c00 100%);
+            color: white;
+            border: none;
+            padding: 12px;
+            border-radius: 6px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 12px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 12px rgba(255, 152, 0, 0.3);
+        }
+
+        .add-to-cart:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(255, 152, 0, 0.4);
+        }
+
+        .offer-strip {
+            background: linear-gradient(135deg, #ffd89b 0%, #19547b 100%);
+            padding: 16px;
+            text-align: center;
+            color: white;
+            font-weight: 600;
+            margin: 20px auto;
+            border-radius: 8px;
+            max-width: 1400px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+
+        @media (max-width: 1024px) {
+            .container {
+                flex-direction: column;
+            }
+            
+            .sidebar {
+                width: 100%;
+                position: static;
+            }
+
+            .product-grid {
+                grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            }
+        }
+
+        @media (max-width: 768px) {
+            .promo-banner h1 {
+                font-size: 32px;
+            }
+
+            .product-grid {
+                grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+                gap: 12px;
+            }
+
+            .header-links {
+                gap: 16px;
+                font-size: 14px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div class="header-top">
+            🎉 Special Offer: Up to 50% OFF on Selected Mobile Phones | Free Delivery Available
+        </div>
+        <div class="header-content">
+            <div class="logo">
+                Flipkart
+                <span class="logo-subtitle">Explore Plus+</span>
+            </div>
+            <div class="search-bar">
+                <input type="text" placeholder="Search for mobile phones, brands and more">
+            </div>
+            <div class="header-links">
+                <a href="#">👤 Login</a>
+                <a href="#">🛒 Cart</a>
+                <a href="#">❤️ Wishlist</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="promo-banner">
+        <h1>📱 Mobile Phones Store</h1>
+        <p>Discover the Latest Smartphones from Top Brands</p>
+        <div class="promo-badge">⚡ Lightning Deals • Limited Time Only</div>
+    </div>
+
+    <div class="offer-strip">
+        💳 Extra 10% OFF on HDFC Bank Cards | 🎁 Free Screen Guard & Cover | 📦 Same Day Delivery Available
+    </div>
+
+    <div class="container">
+        <div class="sidebar">
+            <div class="filter-header">
+                <h3>Filters</h3>
+                <span class="clear-all">Clear All</span>
+            </div>
+
+            <div class="filter-section">
+                <div class="filter-title">Categories</div>
+                <div class="filter-option">
+                    <input type="checkbox" id="mobiles">
+                    <label for="mobiles">Smartphones</label>
+                </div>
+                <div class="filter-option">
+                    <input type="checkbox" id="featured">
+                    <label for="featured">Featured Phones</label>
+                </div>
+            </div>
+
+            <div class="filter-section">
+                <div class="filter-title">Price Range</div>
+                <div class="filter-option">
+                    <input type="checkbox" id="price1">
+                    <label for="price1">Under ₹10,000</label>
+                </div>
+                <div class="filter-option">
+                    <input type="checkbox" id="price2">
+                    <label for="price2">₹10,000 - ₹15,000</label>
+                </div>
+                <div class="filter-option">
+                    <input type="checkbox" id="price3">
+                    <label for="price3">₹15,000 - ₹20,000</label>
+                </div>
+                <div class="filter-option">
+                    <input type="checkbox" id="price4">
+                    <label for="price4">₹20,000 - ₹30,000</label>
+                </div>
+                <div class="filter-option">
+                    <input type="checkbox" id="price5">
+                    <label for="price5">₹30,000 - ₹50,000</label>
+                </div>
+                <div class="filter-option">
+                    <input type="checkbox" id="price6">
+                    <label for="price6">₹50,000+</label>
+                </div>
+            </div>
+
+            <div class="filter-section">
+                <div class="filter-title">Brand</div>
+                <div class="filter-option">
+                    <input type="checkbox" id="samsung">
+                    <label for="samsung">Samsung</label>
+                </div>
+                <div class="filter-option">
+                    <input type="checkbox" id="apple">
+                    <label for="apple">Apple</label>
+                </div>
+                <div class="filter-option">
+                    <input type="checkbox" id="xiaomi">
+                    <label for="xiaomi">Xiaomi</label>
+                </div>
+                <div class="filter-option">
+                    <input type="checkbox" id="oneplus">
+                    <label for="oneplus">OnePlus</label>
+                </div>
+                <div class="filter-option">
+                    <input type="checkbox" id="realme">
+                    <label for="realme">Realme</label>
+                </div>
+                <div class="filter-option">
+                    <input type="checkbox" id="vivo">
+                    <label for="vivo">Vivo</label>
+                </div>
+                <div class="filter-option">
+                    <input type="checkbox" id="oppo">
+                    <label for="oppo">Oppo</label>
+                </div>
+                <div class="filter-option">
+                    <input type="checkbox" id="google">
+                    <label for="google">Google Pixel</label>
+                </div>
+                <div class="filter-option">
+                    <input type="checkbox" id="motorola">
+                    <label for="motorola">Motorola</label>
+                </div>
+                <div class="filter-option">
+                    <input type="checkbox" id="nothing">
+                    <label for="nothing">Nothing</label>
+                </div>
+            </div>
+
+            <div class="filter-section">
+                <div class="filter-title">RAM</div>
+                <div class="filter-option">
+                    <input type="checkbox" id="ram4">
+                    <label for="ram4">4 GB</label>
+                </div>
+                <div class="filter-option">
+                    <input type="checkbox" id="ram6">
+                    <label for="ram6">6 GB</label>
+                </div>
+                <div class="filter-option">
+                    <input type="checkbox" id="ram8">
+                    <label for="ram8">8 GB</label>
+                </div>
+                <div class="filter-option">
+                    <input type="checkbox" id="ram12">
+                    <label for="ram12">12 GB & Above</label>
+                </div>
+            </div>
+
+            <div class="filter-section">
+                <div class="filter-title">Storage</div>
+                <div class="filter-option">
+                    <input type="checkbox" id="storage64">
+                    <label for="storage64">64 GB</label>
+                </div>
+                <div class="filter-option">
+                    <input type="checkbox" id="storage128">
+                    <label for="storage128">128 GB</label>
+                </div>
+                <div class="filter-option">
+                    <input type="checkbox" id="storage256">
+                    <label for="storage256">256 GB</label>
+                </div>
+                <div class="filter-option">
+                    <input type="checkbox" id="storage512">
+                    <label for="storage512">512 GB & Above</label>
+                </div>
+            </div>
+
+            <div class="filter-section">
+                <div class="filter-title">Customer Ratings</div>
+                <div class="filter-option">
+                    <input type="checkbox" id="rating4">
+                    <label for="rating4">4★ & above</label>
+                </div>
+                <div class="filter-option">
+                    <input type="checkbox" id="rating3">
+                    <label for="rating3">3★ & above</label>
+                </div>
+            </div>
+
+            <div class="filter-section">
+                <div class="filter-title">Availability</div>
+                <div class="filter-option">
+                    <input type="checkbox" id="instock">
+                    <label for="instock">In Stock</label>
+                </div>
+                <div class="filter-option">
+                    <input type="checkbox" id="fastdelivery">
+                    <label for="fastdelivery">Fast Delivery</label>
+                </div>
+            </div>
+        </div>
+
+        <div class="main-content">
+            <div class="products-header">
+                <div>
+                    <h2>Mobile Phones</h2>
+                    <div class="products-count">Showing 1-16 of 1000+ products</div>
+                </div>
+                <div class="sort-by">
+                    Sort By:
+                    <select>
+                        <option>Popularity</option>
+                        <option>Price -- Low to High</option>
+                        <option>Price -- High to Low</option>
+                        <option>Newest First</option>
+                        <option>Customer Rating</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="product-grid">
+                <div class="product-card">
+                    <div class="product-badge">HOT DEAL</div>
+                    <div class="product-image-wrapper">
+                        <img src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=400" alt="iPhone 15" class="product-image">
+                    </div>
+                    <div class="product-name">Apple iPhone 15 (128 GB) - Black</div>
+                    <div>
+                        <span class="product-rating">4.6★</span>
+                        <span class="rating-count">(28,450)</span>
+                    </div>
+                    <div class="product-price-section">
+                        <div class="product-price">₹79,999</div>
+                        <div class="price-details">
+                            <span class="product-original-price">₹89,900</span>
+                            <span class="product-discount">11% off</span>
+                        </div>
+                    </div>
+                    <div class="product-features">
+                        <div class="feature-item">A16 Bionic Chip</div>
+                        <div class="feature-item">48MP Main Camera</div>
+                        <div class="feature-item">6.1" Super Retina Display</div>
+                    </div>
+                    <div class="delivery-info">🚚 Free Delivery Tomorrow</div>
+                    <button class="add-to-cart">Add to Cart</button>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-badge">BESTSELLER</div>
+                    <div class="product-image-wrapper">
+                        <img src="https://images.unsplash.com/photo-1610945415295-d9bbf067e59c?w=400" alt="Samsung Galaxy" class="product-image">
+                    </div>
+                    <div class="product-name">Samsung Galaxy S23 5G (128 GB) - Phantom Black</div>
+                    <div>
+                        <span class="product-rating">4.4★</span>
+                        <span class="rating-count">(15,230)</span>
+                    </div>
+                    <div class="product-price-section">
+                        <div class="product-price">₹59,999</div>
+                        <div class="price-details">
+                            <span class="product-original-price">₹74,999</span>
+                            <span class="product-discount">20% off</span>
+                        </div>
+                    </div>
+                    <div class="product-features">
+                        <div class="feature-item">Snapdragon 8 Gen 2</div>
+                        <div class="feature-item">50MP Triple Camera</div>
+                        <div class="feature-item">6.1" Dynamic AMOLED</div>
+                    </div>
+                    <div class="delivery-info">🚚 Free Delivery Tomorrow</div>
+                    <button class="add-to-cart">Add to Cart</button>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-badge">NEW LAUNCH</div>
+                    <div class="product-image-wrapper">
+                        <img src="https://images.unsplash.com/photo-1598327105666-5b89351aff97?w=400" alt="OnePlus" class="product-image">
+                    </div>
+                    <div class="product-name">OnePlus 11R 5G (128 GB) - Galactic Silver</div>
+                    <div>
+                        <span class="product-rating">4.5★</span>
+                        <span class="rating-count">(12,845)</span>
+                    </div>
+                    <div class="product-price-section">
+                        <div class="product-price">₹39,999</div>
+                        <div class="price-details">
+                            <span class="product-original-price">₹44,999</span>
+                            <span class="product-discount">11% off</span>
+                        </div>
+                    </div>
+                    <div class="product-features">
+                        <div class="feature-item">Snapdragon 8+ Gen 1</div>
+                        <div class="feature-item">100W SUPERVOOC Charging</div>
+                        <div class="feature-item">50MP Sony IMX890</div>
+                    </div>
+                    <div class="delivery-info">🚚 Free Delivery by Friday</div>
+                    <button class="add-to-cart">Add to Cart</button>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-badge">FEATURED</div>
+                    <div class="product-image-wrapper">
+                        <img src="https://rukminim2.flixcart.com/image/312/312/xif0q/mobile/p/h/e/13-pro-2210132g-xiaomi-original-imahbdmygnxxa6yt.jpeg?q=70" alt="Xiaomi" class="product-image">
+                    </div>
+                    <div class="product-name">Xiaomi 13 Pro 5G (256 GB) - Ceramic Black</div>
+                    <div>
+                        <span class="product-rating">4.3★</span>
+                        <span class="rating-count">(9,120)</span>
+                    </div>
+                    <div class="product-price-section">
+                        <div class="product-price">₹54,999</div>
+                        <div class="price-details">
+                            <span class="product-original-price">₹69,999</span>
+                            <span class="product-discount">21% off</span>
+                        </div>
+                    </div>
+                    <div class="product-features">
+                        <div class="feature-item">Snapdragon 8 Gen 2</div>
+                        <div class="feature-item">Leica Professional Camera</div>
+                        <div class="feature-item">120W HyperCharge</div>
+                    </div>
+                    <div class="delivery-info">🚚 Free Delivery Tomorrow</div>
+                    <button class="add-to-cart">Add to Cart</button>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-badge">TOP RATED</div>
+                    <div class="product-image-wrapper">
+                        <img src="https://images.unsplash.com/photo-1585060544812-6b45742d762f?w=400" alt="Realme" class="product-image">
+                    </div>
+                    <div class="product-name">Realme GT 3 5G (128 GB) - Pulse White</div>
+                    <div>
+                        <span class="product-rating">4.2★</span>
+                        <span class="rating-count">(7,560)</span>
+                    </div>
+                    <div class="product-price-section">
+                                            <div class="product-price">₹29,999</div>
+                        <div class="price-details">
+                            <span class="product-original-price">₹34,999</span>
+                            <span class="product-discount">14% off</span>
+                        </div>
+                    </div>
+                    <div class="product-features">
+                        <div class="feature-item">Snapdragon 8+ Gen 1</div>
+                        <div class="feature-item">144Hz AMOLED Display</div>
+                        <div class="feature-item">240W Fast Charging</div>
+                    </div>
+                    <div class="delivery-info">🚚 Free Delivery by Saturday</div>
+                    <button class="add-to-cart">Add to Cart</button>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-badge">BEST VALUE</div>
+                    <div class="product-image-wrapper">
+                        <img src="https://rukminim2.flixcart.com/image/312/312/xif0q/mobile/q/b/o/pixel-7a-ghl1x-google-original-imah3j74pte7amu9.jpeg?q=70" alt="Google Pixel" class="product-image">
+                    </div>
+                    <div class="product-name">Google Pixel 7a (128 GB) - Charcoal</div>
+                    <div>
+                        <span class="product-rating">4.5★</span>
+                        <span class="rating-count">(10,340)</span>
+                    </div>
+                    <div class="product-price-section">
+                        <div class="product-price">₹43,999</div>
+                        <div class="price-details">
+                            <span class="product-original-price">₹49,999</span>
+                            <span class="product-discount">12% off</span>
+                        </div>
+                    </div>
+                    <div class="product-features">
+                        <div class="feature-item">Google Tensor G2</div>
+                        <div class="feature-item">64MP AI Camera</div>
+                        <div class="feature-item">Pure Android Experience</div>
+                    </div>
+                    <div class="delivery-info">🚚 Free Delivery Tomorrow</div>
+                    <button class="add-to-cart">Add to Cart</button>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-badge">HOT DEAL</div>
+                    <div class="product-image-wrapper">
+                        <img src="https://rukminim2.flixcart.com/image/312/312/xif0q/mobile/i/s/b/-original-imagrdefh2xgenzz.jpeg?q=70" alt="Nothing Phone" class="product-image">
+                    </div>
+                    <div class="product-name">Nothing Phone (2) 5G (256 GB) - White</div>
+                    <div>
+                        <span class="product-rating">4.4★</span>
+                        <span class="rating-count">(6,780)</span>
+                    </div>
+                    <div class="product-price-section">
+                        <div class="product-price">₹44,999</div>
+                        <div class="price-details">
+                            <span class="product-original-price">₹49,999</span>
+                            <span class="product-discount">10% off</span>
+                        </div>
+                    </div>
+                    <div class="product-features">
+                        <div class="feature-item">Glyph Interface</div>
+                        <div class="feature-item">Snapdragon 8+ Gen 1</div>
+                        <div class="feature-item">120Hz OLED Display</div>
+                    </div>
+                    <div class="delivery-info">🚚 Free Delivery by Friday</div>
+                    <button class="add-to-cart">Add to Cart</button>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-badge">HOT DEAL</div>
+                    <div class="product-image-wrapper">
+                        <img src="https://rukminim2.flixcart.com/image/312/312/xif0q/mobile/w/w/h/-original-imahc7ezhz9qxm6d.jpeg?q=70" alt="Nothing Phone" class="product-image">
+                    </div>
+                    <div class="product-name">Nothing Phone (3) 5G (256 GB) - White</div>
+                    <div>
+                        <span class="product-rating">4.4★</span>
+                        <span class="rating-count">(6,780)</span>
+                    </div>
+                    <div class="product-price-section">
+                        <div class="product-price">₹34,999</div>
+                        <div class="price-details">
+                            <span class="product-original-price">₹49,999</span>
+                            <span class="product-discount">10% off</span>
+                        </div>
+                    </div>
+                    <div class="product-features">
+                        <div class="feature-item">Glyph Interface</div>
+                        <div class="feature-item">Snapdragon 8+ Gen 1</div>
+                        <div class="feature-item">120Hz OLED Display</div>
+                    </div>
+                    <div class="delivery-info">🚚 Free Delivery by Friday</div>
+                    <button class="add-to-cart">Add to Cart</button>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-badge">HOT DEAL</div>
+                    <div class="product-image-wrapper">
+                        <img src="https://rukminim2.flixcart.com/image/312/312/xif0q/mobile/h/i/x/-original-imagyr3vfpqrpkbv.jpeg?q=70" alt="Nothing Phone" class="product-image">
+                    </div>
+                    <div class="product-name">Nothing Phone (4) 5G (256 GB) - White</div>
+                    <div>
+                        <span class="product-rating">4.4★</span>
+                        <span class="rating-count">(6,780)</span>
+                    </div>
+                    <div class="product-price-section">
+                        <div class="product-price">₹41,999</div>
+                        <div class="price-details">
+                            <span class="product-original-price">₹49,999</span>
+                            <span class="product-discount">10% off</span>
+                        </div>
+                    </div>
+                    <div class="product-features">
+                        <div class="feature-item">Glyph Interface</div>
+                        <div class="feature-item">Snapdragon 8+ Gen 1</div>
+                        <div class="feature-item">120Hz OLED Display</div>
+                    </div>
+                    <div class="delivery-info">🚚 Free Delivery by Friday</div>
+                    <button class="add-to-cart">Add to Cart</button>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-badge">HOT DEAL</div>
+                    <div class="product-image-wrapper">
+                        <img src="https://rukminim2.flixcart.com/image/312/312/xif0q/mobile/e/l/m/-original-imahcfcfhxrf5hzg.jpeg?q=70" alt="Nothing Phone" class="product-image">
+                    </div>
+                    <div class="product-name">Nothing Phone (2) 5G (512 GB) - White</div>
+                    <div>
+                        <span class="product-rating">4.4★</span>
+                        <span class="rating-count">(6,780)</span>
+                    </div>
+                    <div class="product-price-section">
+                        <div class="product-price">₹39,999</div>
+                        <div class="price-details">
+                            <span class="product-original-price">₹49,999</span>
+                            <span class="product-discount">10% off</span>
+                        </div>
+                    </div>
+                    <div class="product-features">
+                        <div class="feature-item">Glyph Interface</div>
+                        <div class="feature-item">Snapdragon 8+ Gen 1</div>
+                        <div class="feature-item">120Hz OLED Display</div>
+                    </div>
+                    <div class="delivery-info">🚚 Free Delivery by Friday</div>
+                    <button class="add-to-cart">Add to Cart</button>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-badge">HOT DEAL</div>
+                    <div class="product-image-wrapper">
+                        <img src="https://rukminim2.flixcart.com/image/312/312/xif0q/mobile/c/u/k/-original-imahcfcfbwzmrecy.jpeg?q=70" alt="Nothing Phone" class="product-image">
+                    </div>
+                    <div class="product-name">Nothing Phone (2e) 5G (128 GB) - White</div>
+                    <div>
+                        <span class="product-rating">4.4★</span>
+                        <span class="rating-count">(6,780)</span>
+                    </div>
+                    <div class="product-price-section">
+                        <div class="product-price">₹29,999</div>
+                        <div class="price-details">
+                            <span class="product-original-price">₹49,999</span>
+                            <span class="product-discount">10% off</span>
+                        </div>
+                    </div>
+                    <div class="product-features">
+                        <div class="feature-item">Glyph Interface</div>
+                        <div class="feature-item">Snapdragon 8+ Gen 1</div>
+                        <div class="feature-item">120Hz OLED Display</div>
+                    </div>
+                    <div class="delivery-info">🚚 Free Delivery by Friday</div>
+                    <button class="add-to-cart">Add to Cart</button>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-badge">HOT DEAL</div>
+                    <div class="product-image-wrapper">
+                        <img src="https://rukminim2.flixcart.com/image/312/312/xif0q/mobile/m/i/z/-original-imahcfcf2naehefz.jpeg?q=70" alt="Nothing Phone" class="product-image">
+                    </div>
+                    <div class="product-name">Nothing Phone (2) 5G (256 GB) - White</div>
+                    <div>
+                        <span class="product-rating">4.4★</span>
+                        <span class="rating-count">(6,780)</span>
+                    </div>
+                    <div class="product-price-section">
+                        <div class="product-price">₹55,999</div>
+                        <div class="price-details">
+                            <span class="product-original-price">₹49,999</span>
+                            <span class="product-discount">10% off</span>
+                        </div>
+                    </div>
+                    <div class="product-features">
+                        <div class="feature-item">Glyph Interface</div>
+                        <div class="feature-item">Snapdragon 8+ Gen 1</div>
+                        <div class="feature-item">120Hz OLED Display</div>
+                    </div>
+                    <div class="delivery-info">🚚 Free Delivery by Friday</div>
+                    <button class="add-to-cart">Add to Cart</button>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-badge">HOT DEAL</div>
+                    <div class="product-image-wrapper">
+                        <img src="https://rukminim2.flixcart.com/image/312/312/xif0q/mobile/i/b/d/-original-imahfz2tuqdczpfg.jpeg?q=70" alt="Nothing Phone" class="product-image">
+                    </div>
+                    <div class="product-name">Nothing Phone (2) 5G (256 GB) - White</div>
+                    <div>
+                        <span class="product-rating">4.4★</span>
+                        <span class="rating-count">(6,780)</span>
+                    </div>
+                    <div class="product-price-section">
+                        <div class="product-price">₹40,999</div>
+                        <div class="price-details">
+                            <span class="product-original-price">₹49,999</span>
+                            <span class="product-discount">10% off</span>
+                        </div>
+                    </div>
+                    <div class="product-features">
+                        <div class="feature-item">Glyph Interface</div>
+                        <div class="feature-item">Snapdragon 8+ Gen 1</div>
+                        <div class="feature-item">120Hz OLED Display</div>
+                    </div>
+                    <div class="delivery-info">🚚 Free Delivery by Friday</div>
+                    <button class="add-to-cart">Add to Cart</button>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-badge">HOT DEAL</div>
+                    <div class="product-image-wrapper">
+                        <img src="https://rukminim2.flixcart.com/image/312/312/xif0q/mobile/9/s/k/-original-imahf42ux9g6gvum.jpeg?q=70" alt="Nothing Phone" class="product-image">
+                    </div>
+                    <div class="product-name">Nothing Phone (2) 5G (256 GB) - White</div>
+                    <div>
+                        <span class="product-rating">4.4★</span>
+                        <span class="rating-count">(6,780)</span>
+                    </div>
+                    <div class="product-price-section">
+                        <div class="product-price">₹70,999</div>
+                        <div class="price-details">
+                            <span class="product-original-price">₹49,999</span>
+                            <span class="product-discount">10% off</span>
+                        </div>
+                    </div>
+                    <div class="product-features">
+                        <div class="feature-item">Glyph Interface</div>
+                        <div class="feature-item">Snapdragon 8+ Gen 1</div>
+                        <div class="feature-item">120Hz OLED Display</div>
+                    </div>
+                    <div class="delivery-info">🚚 Free Delivery by Friday</div>
+                    <button class="add-to-cart">Add to Cart</button>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-badge">HOT DEAL</div>
+                    <div class="product-image-wrapper">
+                        <img src="https://rukminim2.flixcart.com/image/312/312/xif0q/mobile/n/q/h/-original-imahgfmzjj8gtqbc.jpeg?q=70" alt="Nothing Phone" class="product-image">
+                    </div>
+                    <div class="product-name">Nothing Phone (2) 5G (256 GB) - White</div>
+                    <div>
+                        <span class="product-rating">4.4★</span>
+                        <span class="rating-count">(6,780)</span>
+                    </div>
+                    <div class="product-price-section">
+                        <div class="product-price">₹69,999</div>
+                        <div class="price-details">
+                            <span class="product-original-price">₹49,999</span>
+                            <span class="product-discount">10% off</span>
+                        </div>
+                    </div>
+                    <div class="product-features">
+                        <div class="feature-item">Glyph Interface</div>
+                        <div class="feature-item">Snapdragon 8+ Gen 1</div>
+                        <div class="feature-item">120Hz OLED Display</div>
+                    </div>
+                    <div class="delivery-info">🚚 Free Delivery by Friday</div>
+                    <button class="add-to-cart">Add to Cart</button>
+                </div>
+
+            </div> <!-- product-grid -->
+        </div> <!-- main-content -->
+    </div> <!-- container -->
+
+</body>
+</html>
