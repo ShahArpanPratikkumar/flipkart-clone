@@ -4,3 +4,5 @@ function calculateDiscount(original, discounted) { return Math.round(((original 
 
 function getCart() { return JSON.parse(localStorage.getItem('cart')) || []; }
 
+function saveCart(cart) { localStorage.setItem('cart', JSON.stringify(cart)); }
+
