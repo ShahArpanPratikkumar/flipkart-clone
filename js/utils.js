@@ -8,3 +8,5 @@ function saveCart(cart) { localStorage.setItem('cart', JSON.stringify(cart)); }
 
 function addToCart(item) { let cart = getCart(); cart.push(item); saveCart(cart); }
 
+function removeFromCart(id) { let cart = getCart(); cart = cart.filter(i => i.id !== id); saveCart(cart); }
+
