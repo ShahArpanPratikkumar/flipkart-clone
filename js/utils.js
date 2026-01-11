@@ -2,3 +2,5 @@
 
 function calculateDiscount(original, discounted) { return Math.round(((original - discounted) / original) * 100); }
 
+function getCart() { return JSON.parse(localStorage.getItem('cart')) || []; }
+
