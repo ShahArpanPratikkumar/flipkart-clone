@@ -14,3 +14,5 @@ function clearCart() { localStorage.removeItem('cart'); }
 
 function getCartTotal() { return getCart().reduce((total, item) => total + item.price, 0); }
 
+function validateEmail(email) { return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email); }
+
