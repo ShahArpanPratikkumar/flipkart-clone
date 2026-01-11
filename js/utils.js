@@ -16,3 +16,5 @@ function getCartTotal() { return getCart().reduce((total, item) => total + item.
 
 function validateEmail(email) { return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email); }
 
+function validatePhone(phone) { return /^[6-9]\d{9}$/.test(phone); }
+
