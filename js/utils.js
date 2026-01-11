@@ -18,3 +18,5 @@ function validateEmail(email) { return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
 
 function validatePhone(phone) { return /^[6-9]\d{9}$/.test(phone); }
 
+function debounce(func, delay) { let timeout; return function(...args) { clearTimeout(timeout); timeout = setTimeout(() => func.apply(this, args), delay); }; }
+
