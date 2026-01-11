@@ -12,3 +12,5 @@ function removeFromCart(id) { let cart = getCart(); cart = cart.filter(i => i.id
 
 function clearCart() { localStorage.removeItem('cart'); }
 
+function getCartTotal() { return getCart().reduce((total, item) => total + item.price, 0); }
+
