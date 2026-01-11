@@ -6,3 +6,5 @@ function getCart() { return JSON.parse(localStorage.getItem('cart')) || []; }
 
 function saveCart(cart) { localStorage.setItem('cart', JSON.stringify(cart)); }
 
+function addToCart(item) { let cart = getCart(); cart.push(item); saveCart(cart); }
+
