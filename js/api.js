@@ -6,3 +6,5 @@ async function fetchProductById(id) { const res = await fetch(API_BASE_URL + '/p
 
 async function fetchCategories() { const res = await fetch(API_BASE_URL + '/products/categories'); return res.json(); }
 
+async function fetchProductsByCategory(cat) { const res = await fetch(API_BASE_URL + '/products/category/' + cat); return res.json(); }
+
