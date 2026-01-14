@@ -2,3 +2,5 @@
 
 async function fetchProducts() { const res = await fetch(API_BASE_URL + '/products'); return res.json(); }
 
+async function fetchProductById(id) { const res = await fetch(API_BASE_URL + '/products/' + id); return res.json(); }
+
