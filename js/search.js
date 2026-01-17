@@ -2,3 +2,5 @@
 
 function setSearchQuery(q) { const url = new URL(window.location); url.searchParams.set('q', q); window.history.pushState({}, '', url); }
 
+function clearSearch() { const url = new URL(window.location); url.searchParams.delete('q'); window.history.pushState({}, '', url); }
+
