@@ -10,3 +10,5 @@ function sortProductsByPrice(products, asc = true) { return products.sort((a, b)
 
 function sortProductsByRating(products) { return products.sort((a, b) => b.rating.rate - a.rating.rate); }
 
+function getRecentSearches() { return JSON.parse(localStorage.getItem('recentSearches')) || []; }
+
