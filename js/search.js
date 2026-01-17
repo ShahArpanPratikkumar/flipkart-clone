@@ -1,2 +1,4 @@
 ﻿function getSearchQuery() { const urlParams = new URLSearchParams(window.location.search); return urlParams.get('q'); }
 
+function setSearchQuery(q) { const url = new URL(window.location); url.searchParams.set('q', q); window.history.pushState({}, '', url); }
+
