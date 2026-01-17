@@ -16,3 +16,5 @@ function addRecentSearch(query) { let searches = getRecentSearches(); if (!searc
 
 function clearRecentSearches() { localStorage.removeItem('recentSearches'); }
 
+function renderSearchSuggestions(suggestions, container) { container.innerHTML = suggestions.map(s => '<div class="suggestion-item">' + s + '</div>').join(''); }
+
