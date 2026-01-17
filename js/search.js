@@ -8,3 +8,5 @@ function filterProductsBySearch(products, query) { return products.filter(p => p
 
 function sortProductsByPrice(products, asc = true) { return products.sort((a, b) => asc ? a.price - b.price : b.price - a.price); }
 
+function sortProductsByRating(products) { return products.sort((a, b) => b.rating.rate - a.rating.rate); }
+
