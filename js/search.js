@@ -14,3 +14,5 @@ function getRecentSearches() { return JSON.parse(localStorage.getItem('recentSea
 
 function addRecentSearch(query) { let searches = getRecentSearches(); if (!searches.includes(query)) { searches.unshift(query); searches = searches.slice(0, 5); localStorage.setItem('recentSearches', JSON.stringify(searches)); } }
 
+function clearRecentSearches() { localStorage.removeItem('recentSearches'); }
+
