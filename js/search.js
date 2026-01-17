@@ -6,3 +6,5 @@ function clearSearch() { const url = new URL(window.location); url.searchParams.
 
 function filterProductsBySearch(products, query) { return products.filter(p => p.title.toLowerCase().includes(query.toLowerCase())); }
 
+function sortProductsByPrice(products, asc = true) { return products.sort((a, b) => asc ? a.price - b.price : b.price - a.price); }
+
