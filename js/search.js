@@ -12,3 +12,5 @@ function sortProductsByRating(products) { return products.sort((a, b) => b.ratin
 
 function getRecentSearches() { return JSON.parse(localStorage.getItem('recentSearches')) || []; }
 
+function addRecentSearch(query) { let searches = getRecentSearches(); if (!searches.includes(query)) { searches.unshift(query); searches = searches.slice(0, 5); localStorage.setItem('recentSearches', JSON.stringify(searches)); } }
+
