@@ -18,3 +18,5 @@ function clearRecentSearches() { localStorage.removeItem('recentSearches'); }
 
 function renderSearchSuggestions(suggestions, container) { container.innerHTML = suggestions.map(s => '<div class="suggestion-item">' + s + '</div>').join(''); }
 
+function hideSearchSuggestions(container) { container.innerHTML = ''; }
+
