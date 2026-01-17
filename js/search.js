@@ -4,3 +4,5 @@ function setSearchQuery(q) { const url = new URL(window.location); url.searchPar
 
 function clearSearch() { const url = new URL(window.location); url.searchParams.delete('q'); window.history.pushState({}, '', url); }
 
+function filterProductsBySearch(products, query) { return products.filter(p => p.title.toLowerCase().includes(query.toLowerCase())); }
+
